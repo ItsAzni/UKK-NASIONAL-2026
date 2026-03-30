@@ -49,7 +49,7 @@ export default function Index({ aspirations, flash }: PageProps) {
         <>
             <Head title="Manajemen Aspirasi" />
 
-            <div className="flex h-full flex-1 flex-col gap-4 p-4">
+            <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold">
                         Daftar Aspirasi & Pengaduan

@@ -49,7 +49,7 @@ export default function AdminDashboard({ stats }: { stats: Stats }) {
         <>
             <Head title="Dashboard Admin" />
 
-            <div className="flex flex-1 flex-col gap-6 p-6">
+            <div className="flex flex-col gap-6">
                 {/* Header */}
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight">

@@ -1,5 +1,12 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, Menu } from 'lucide-react';
+import {
+    ClipboardList,
+    LayoutGrid,
+    Menu,
+    Settings,
+    Tag,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -45,14 +52,46 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
     const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
     const dashboardHref =
         auth.user?.role === 'admin' ? dashboard() : studentDashboard();
-    const mainNavItems: NavItem[] = [
-        {
-            title:
-                auth.user?.role === 'admin' ? 'Dasbor Admin' : 'Dasbor Siswa',
-            href: dashboardHref,
-            icon: LayoutGrid,
-        },
-    ];
+    const mainNavItems: NavItem[] = auth.user?.role === 'admin'
+        ? [
+              {
+                  title: 'Dashboard',
+                  href: dashboard(),
+                  icon: LayoutGrid,
+              },
+              {
+                  title: 'Aspirasi',
+                  href: '/admin/aspirations',
+                  icon: ClipboardList,
+              },
+              {
+                  title: 'Kategori',
+                  href: '/admin/categories',
+                  icon: Tag,
+              },
+              {
+                  title: 'Siswa',
+                  href: '/admin/students',
+                  icon: Users,
+              },
+              {
+                  title: 'Pengaturan',
+                  href: '/settings/profile',
+                  icon: Settings,
+              },
+          ]
+        : [
+              {
+                  title: 'Dashboard',
+                  href: studentDashboard(),
+                  icon: LayoutGrid,
+              },
+              {
+                  title: 'Aspirasi Saya',
+                  href: '/siswa/aspirations',
+                  icon: ClipboardList,
+              },
+          ];
 
     return (
         <>
